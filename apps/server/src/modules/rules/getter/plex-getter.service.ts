@@ -26,11 +26,11 @@ import {
   filterRuleCollectionNames,
   getParentBackedRuleItem,
   mapMatchingRuleUsersToNames,
-  normalizeContentRating,
   requireRuleParent,
   trimRulePropertyNames,
   uniqueTrimmedRulePropertyNames,
 } from '../helpers/rule-property.helper';
+import { normalizeContentRating } from '../helpers/content-rating.helper';
 import {
   isFranchiseProperty,
   MetadataRuleValueService,

@@ -36,7 +36,7 @@ import { RuleDto } from '../dtos/rule.dto';
 import { RuleGroupDto } from '../dtos/ruleGroup.dto';
 import { ArrLookupCache } from '../helpers/arr-lookup-cache';
 import { evaluateArrDiskspaceGiB } from '../helpers/diskspace.utils';
-import { normalizeContentRating } from '../helpers/rule-property.helper';
+import { normalizeContentRating } from '../helpers/content-rating.helper';
 
 @Injectable()
 export class SonarrGetterService {

@@ -22,9 +22,9 @@ import {
   isValidDate,
   isWatchedAfter,
   mapRuleUserIdsToNames,
-  normalizeContentRating,
   requireRuleParent,
 } from '../helpers/rule-property.helper';
+import { normalizeContentRating } from '../helpers/content-rating.helper';
 import {
   isFranchiseProperty,
   MetadataRuleValueService,

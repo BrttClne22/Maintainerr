@@ -142,6 +142,19 @@ export class RuleConstants {
       mediaType: MediaType.BOTH,
       props: [
         {
+          // Fork-local property. Numbered in a reserved block well above
+          // upstream's range so upstream can keep claiming the next free id
+          // without ever colliding with this one again (it already did once,
+          // at 48, against sw_lastViewedAtThroughSeason). Stored rules refer
+          // to properties by this id, so it must never be reused or shifted -
+          // see RemapForkContentRatingRuleIds.
+          id: 1000,
+          name: 'contentRating',
+          humanName: 'Content rating (PG-13, TV-MA,..)',
+          mediaType: MediaType.BOTH,
+          type: RuleType.TEXT,
+        },
+        {
           id: 0,
           name: 'addDate',
           humanName: 'Date added',
@@ -545,19 +558,6 @@ export class RuleConstants {
           type: RuleType.DATE,
         },
         {
-          // Fork-local property. Numbered in a reserved block well above
-          // upstream's range so upstream can keep claiming the next free id
-          // without ever colliding with this one again (it already did once,
-          // at 48, against sw_lastViewedAtThroughSeason). Stored rules refer
-          // to properties by this id, so it must never be reused or shifted -
-          // see RemapForkContentRatingRuleIds.
-          id: 1000,
-          name: 'contentRating',
-          humanName: 'Content rating (PG-13, TV-MA,..)',
-          mediaType: MediaType.BOTH,
-          type: RuleType.TEXT,
-        },
-        {
           // TMDB (and Radarr) call a film series a "collection". The label
           // says franchise because a collection in Maintainerr is the media
           // server collection a rule group fills. Resolved through the
@@ -585,6 +585,19 @@ export class RuleConstants {
       name: 'Radarr',
       mediaType: MediaType.MOVIE,
       props: [
+        {
+          // Fork-local property. Numbered in a reserved block well above
+          // upstream's range so upstream can keep claiming the next free id
+          // without ever colliding with this one again (it already did once,
+          // at 48, against sw_lastViewedAtThroughSeason). Stored rules refer
+          // to properties by this id, so it must never be reused or shifted -
+          // see RemapForkContentRatingRuleIds.
+          id: 1000,
+          name: 'certification',
+          humanName: 'Certification (PG-13, R,..)',
+          mediaType: MediaType.MOVIE,
+          type: RuleType.TEXT,
+        },
         {
           id: 0,
           name: 'addDate',
@@ -769,19 +782,6 @@ export class RuleConstants {
           type: RuleType.NUMBER,
         },
         {
-          // Fork-local property. Numbered in a reserved block well above
-          // upstream's range so upstream can keep claiming the next free id
-          // without ever colliding with this one again (it already did once,
-          // at 48, against sw_lastViewedAtThroughSeason). Stored rules refer
-          // to properties by this id, so it must never be reused or shifted -
-          // see RemapForkContentRatingRuleIds.
-          id: 1000,
-          name: 'certification',
-          humanName: 'Certification (PG-13, R,..)',
-          mediaType: MediaType.MOVIE,
-          type: RuleType.TEXT,
-        },
-        {
           id: 27,
           name: 'diskspace_remaining_percent',
           humanName: 'Remaining disk space (%)',
@@ -795,6 +795,20 @@ export class RuleConstants {
       name: 'Sonarr',
       mediaType: MediaType.SHOW,
       props: [
+        {
+          // Fork-local property. Numbered in a reserved block well above
+          // upstream's range so upstream can keep claiming the next free id
+          // without ever colliding with this one again (it already did once,
+          // at 48, against sw_lastViewedAtThroughSeason). Stored rules refer
+          // to properties by this id, so it must never be reused or shifted -
+          // see RemapForkContentRatingRuleIds.
+          id: 1000,
+          name: 'certification',
+          humanName: 'Certification (TV-14, TV-MA,..)',
+          mediaType: MediaType.SHOW,
+          type: RuleType.TEXT,
+          showType: ['show', 'season', 'episode'],
+        },
         {
           id: 0,
           name: 'addDate',
@@ -1069,20 +1083,6 @@ export class RuleConstants {
           mediaType: MediaType.SHOW,
           type: RuleType.NUMBER,
           showType: ['season'],
-        },
-        {
-          // Fork-local property. Numbered in a reserved block well above
-          // upstream's range so upstream can keep claiming the next free id
-          // without ever colliding with this one again (it already did once,
-          // at 48, against sw_lastViewedAtThroughSeason). Stored rules refer
-          // to properties by this id, so it must never be reused or shifted -
-          // see RemapForkContentRatingRuleIds.
-          id: 1000,
-          name: 'certification',
-          humanName: 'Certification (TV-14, TV-MA,..)',
-          mediaType: MediaType.SHOW,
-          type: RuleType.TEXT,
-          showType: ['show', 'season', 'episode'],
         },
         {
           id: 36,
@@ -1554,6 +1554,19 @@ export class RuleConstants {
       mediaType: MediaType.BOTH,
       props: [
         {
+          // Fork-local property. Numbered in a reserved block well above
+          // upstream's range so upstream can keep claiming the next free id
+          // without ever colliding with this one again (it already did once,
+          // at 48, against sw_lastViewedAtThroughSeason). Stored rules refer
+          // to properties by this id, so it must never be reused or shifted -
+          // see RemapForkContentRatingRuleIds.
+          id: 1000,
+          name: 'contentRating',
+          humanName: 'Content rating (PG-13, TV-MA,..)',
+          mediaType: MediaType.BOTH,
+          type: RuleType.TEXT,
+        },
+        {
           id: 0,
           name: 'addDate',
           humanName: 'Date added',
@@ -1933,19 +1946,6 @@ export class RuleConstants {
           mediaType: MediaType.SHOW,
           type: RuleType.TEXT_LIST,
           showType: ['show', 'season'],
-        },
-        {
-          // Fork-local property. Numbered in a reserved block well above
-          // upstream's range so upstream can keep claiming the next free id
-          // without ever colliding with this one again (it already did once,
-          // at 48, against sw_lastViewedAtThroughSeason). Stored rules refer
-          // to properties by this id, so it must never be reused or shifted -
-          // see RemapForkContentRatingRuleIds.
-          id: 1000,
-          name: 'contentRating',
-          humanName: 'Content rating (PG-13, TV-MA,..)',
-          mediaType: MediaType.BOTH,
-          type: RuleType.TEXT,
         },
         {
           // Franchise properties: see the Plex entries.
