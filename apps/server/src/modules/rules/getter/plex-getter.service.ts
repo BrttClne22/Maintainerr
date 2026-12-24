@@ -220,6 +220,7 @@ export class PlexGetterService {
               for (const episode of episodes) {
                 const playlists = await this.plexApi.getPlaylists(
                   episode.ratingKey,
+                  arrLookupCache,
                 );
 
                 // add if it doesn't exist yet
@@ -234,6 +235,7 @@ export class PlexGetterService {
           } else {
             const playlists = await this.plexApi.getPlaylists(
               metadata.ratingKey,
+              arrLookupCache,
             );
             return playlists.length;
           }
@@ -253,6 +255,7 @@ export class PlexGetterService {
               for (const episode of episodes) {
                 const playlists = await this.plexApi.getPlaylists(
                   episode.ratingKey,
+                  arrLookupCache,
                 );
 
                 // add if it doesn't exist yet
@@ -267,6 +270,7 @@ export class PlexGetterService {
           } else {
             const playlists = await this.plexApi.getPlaylists(
               metadata.ratingKey,
+              arrLookupCache,
             );
             return trimRulePropertyNames(
               playlists ? playlists.map((el) => el.title) : [],
@@ -621,6 +625,7 @@ export class PlexGetterService {
           const usernames = await this.getWatchlistedByUsernames(
             guid,
             asBoolean,
+            arrLookupCache,
           );
 
           if (usernames === undefined) {
@@ -1003,6 +1008,7 @@ export class PlexGetterService {
   private async getWatchlistedByUsernames(
     guid: string | undefined,
     stopAtFirstMatch: boolean,
+    arrLookupCache?: ArrLookupCache,
   ): Promise<string[] | undefined> {
     // Watchlist entries are keyed on the Plex agent id, so an item without one
     // cannot be correlated with any watchlist. Transient rather than an empty
@@ -1028,10 +1034,14 @@ export class PlexGetterService {
 
     const usernames: string[] = [];
     for (const user of plexUsers.filter((u) => u.uuid !== undefined)) {
-      const watchlist = await this.plexApi.getWatchlistIdsForUser(
-        user.uuid,
-        user.username,
-      );
+      // Once per user per run, a failed read included: a read per item made
+      // plex.tv answer 429 (#4256).
+      const readWatchlist = () =>
+        this.plexApi.getWatchlistIdsForUser(user.uuid, user.username);
+      const watchlist = await (arrLookupCache?.memoize(
+        `plex:watchlist:${user.uuid}`,
+        readWatchlist,
+      ) ?? readWatchlist());
 
       // A failed fetch would silently understate the list, so surface it as
       // transient instead of a confirmed answer.
