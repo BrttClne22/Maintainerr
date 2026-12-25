@@ -1216,7 +1216,7 @@ export class EmbyGetterService {
     const seasons =
       type === 'season'
         ? [{ id: itemId }]
-        : await this.embyAdapter.getChildrenMetadata(itemId, 'season');
+        : await this.embyAdapter.getChildrenMetadata(itemId, 'season', true);
 
     let latestAiredAt: Date | null = null;
 
@@ -1224,6 +1224,7 @@ export class EmbyGetterService {
       const episodes = await this.embyAdapter.getChildrenMetadata(
         season.id,
         'episode',
+        true,
       );
       for (const episode of episodes) {
         if (
@@ -1244,6 +1245,7 @@ export class EmbyGetterService {
     const episodes = await this.embyAdapter.getChildrenMetadata(
       seasonId,
       'episode',
+      true,
     );
 
     let latestAiredAt: Date | null = null;
